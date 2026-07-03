@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <image class="search-icon" src="/static/search.png" mode="aspectFit" />
+    <text class="search-text">搜索充电站</text>
+  </view>
+
+  <!-- 扫码充电按钮 -->
+  <view class="scan-btn" bindtap="onScanCharge">
+    <image class="scan-icon" src="/static/scan.png" mode="aspectFit" />
+    <text class="scan-text">扫码充电</text>
+  </view>
+
+  <!-- 附近充电站标题 -->
+  <view class="section-header">
+    <text class="section-title">附近充电站</text>
+    <text class="city-tag">{{currentCity}}</text>
+  </view>
+
+  <!-- 充电站列表 -->
+  <view class="station-list" wx:if="{{stations.length > 0}}">
+    <view 
+      class="station-card {{item.status === 1 ? 'open' : 'closed'}}" 
+      wx:for="{{stations}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onStationTap"
+    >
+      <view class="status-bar"></view>
+      <view class="card-content">
+        <image class="station-image" src="{{item.image || '/static/default-station.png'}}" mode="aspectFill" />
+        <view class="station-info">
+          <text class="station-name">{{item.name}}</text>
+          <text class="station-address">{{item.address}}</text>
+          <view class="station-meta">
+            <text class="pile-count">充电桩 {{item.chargerCount || 0}} 个</text>
+            <text class="status-tag {{item.status === 1 ? 'tag-open' : 'tag-closed'}}">
+              {{item.status === 1 ? '营业中' : '已关闭'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && stations.length === 0}}">
+    <image class="empty-icon" src="/static/empty.png" mode="aspectFit" />
+    <text class="empty-text">附近暂无充电站</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

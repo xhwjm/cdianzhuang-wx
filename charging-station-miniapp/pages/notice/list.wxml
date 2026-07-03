@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="notice-list">
+    <view
+      class="notice-item"
+      wx:for="{{notices}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onNoticeTap"
+    >
+      <view class="notice-title">{{item.title}}</view>
+      <view class="notice-date">{{item.createTime || item.publishTime || item.date}}</view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && notices.length > 0}}">没有更多了</view>
+  <view class="empty" wx:if="{{!loading && notices.length === 0}}">
+    <text>暂无公告</text>
+  </view>
+</view>

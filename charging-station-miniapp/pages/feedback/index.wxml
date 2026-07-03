@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">反馈类型</text>
+      <picker bindchange="onTypeChange" range="{{types}}" range-key="label">
+        <view class="picker-value {{selectedLabel ? '' : 'placeholder'}}">
+          {{selectedLabel || '请选择反馈类型'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item block">
+      <text class="label">问题描述</text>
+      <textarea
+        class="desc-textarea"
+        placeholder="请详细描述您遇到的问题（至少10个字）"
+        maxlength="500"
+        value="{{description}}"
+        bindinput="onDescriptionInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">联系方式</text>
+      <input
+        placeholder="请输入手机号或其他联系方式"
+        value="{{contact}}"
+        bindinput="onContactInput"
+      />
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="onSubmit">提交反馈</view>
+</view>

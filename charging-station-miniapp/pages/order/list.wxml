@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 订单列表 -->
+  <view class="order-list" wx:if="{{orderList.length > 0}}">
+    <view 
+      class="order-card {{item.statusClass}}"
+      wx:for="{{orderList}}"
+      wx:key="id"
+      data-order="{{item}}"
+      bindtap="onOrderTap"
+    >
+      <view class="status-bar"></view>
+      <view class="card-content">
+        <view class="order-header">
+          <text class="order-no">订单号: {{item.orderNo || item.id}}</text>
+          <text class="status-tag">{{item.statusText}}</text>
+        </view>
+        <view class="order-body">
+          <text class="station-name">{{item.stationName || '未知站点'}}</text>
+          <text class="order-time">{{item.createTime || '-'}}</text>
+        </view>
+        <view class="order-footer">
+          <text class="amount">¥ {{item.amount || '0.00'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && orderList.length === 0}}">
+    <image class="empty-icon" src="/static/empty.png" mode="aspectFit" />
+    <text class="empty-text">暂无订单</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 没有更多 -->
+  <view class="no-more" wx:if="{{!loading && !hasMore && orderList.length > 0}}">
+    <text>没有更多订单了</text>
+  </view>
+</view>

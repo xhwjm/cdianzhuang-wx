@@ -1,0 +1,101 @@
+page {
+  background-color: #f5f6fa;
+}
+
+.container {
+  min-height: 100vh;
+}
+
+.header {
+  height: 300rpx;
+  background: linear-gradient(135deg, #1890ff, #36cfc9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: #fff;
+  padding: 10rpx;
+}
+
+.logo-text {
+  margin-top: 16rpx;
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+.form-card {
+  margin: -60rpx 40rpx 40rpx;
+  padding: 40rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.label {
+  width: 140rpx;
+  font-size: 30rpx;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.form-item input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.code-item {
+  position: relative;
+}
+
+.code-btn {
+  margin-left: 20rpx;
+  padding: 12rpx 24rpx;
+  background: #1890ff;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.code-btn.disabled {
+  background: #ccc;
+}
+
+.tip {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.login-btn {
+  margin-top: 60rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+  text-align: center;
+  background: #1890ff;
+  color: #fff;
+  font-size: 32rpx;
+  border-radius: 45rpx;
+}

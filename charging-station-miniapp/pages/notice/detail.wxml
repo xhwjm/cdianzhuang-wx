@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="notice-title">{{notice.title}}</view>
+  <view class="notice-time">{{notice.createTime || notice.publishTime || notice.date}}</view>
+  <view class="notice-content">
+    <rich-text nodes="{{notice.content}}"></rich-text>
+  </view>
+</view>

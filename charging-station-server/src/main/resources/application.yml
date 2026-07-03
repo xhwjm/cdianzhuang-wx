@@ -1,0 +1,43 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: charging-station-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/charging_station?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+jwt:
+  secret: your-secret-key-here-make-it-long-and-complex
+  expiration: 86400000
+
+ai:
+  api-key: your-api-key-here
+  api-url: https://api.openai.com/v1/chat/completions
+  model: gpt-3.5-turbo
+  system-prompt: "你是一个专业的新能源汽车充电站客服助手，可以回答用户关于充电站位置、充电价格、充电流程、故障处理等问题。"
+
+logging:
+  level:
+    com.charging: debug

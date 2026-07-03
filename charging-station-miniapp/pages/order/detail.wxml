@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 订单信息卡片 -->
+  <view class="order-card" wx:if="{{!loading && order.id}}">
+    <view class="order-header">
+      <text class="order-no">订单号: {{order.orderNo || order.id}}</text>
+      <text class="status-tag {{order.statusClass}}">
+        {{order.statusText}}
+      </text>
+    </view>
+
+    <view class="info-section">
+      <view class="info-row">
+        <text class="info-label">充电站点</text>
+        <text class="info-value">{{order.stationName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">充电桩</text>
+        <text class="info-value">{{order.chargerName || order.pileName || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">充电时长</text>
+        <text class="info-value">{{order.duration || '-'}} 分钟</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">充电电量</text>
+        <text class="info-value">{{order.electricity || '-'}} 度</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">订单金额</text>
+        <text class="info-value amount">¥ {{order.amount || '0.00'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">开始时间</text>
+        <text class="info-value">{{order.startTime || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">结束时间</text>
+        <text class="info-value">{{order.endTime || '-'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">创建时间</text>
+        <text class="info-value">{{order.createTime || '-'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && !order.id}}">
+    <text class="empty-text">订单信息不存在</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

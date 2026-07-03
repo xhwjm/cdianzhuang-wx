@@ -1,0 +1,57 @@
+<view class="container">
+  <!-- 站点信息卡片 -->
+  <view class="station-card">
+    <text class="station-name">{{station.name || '加载中...'}}</text>
+    <view class="info-row">
+      <text class="info-label">地址</text>
+      <text class="info-value">{{station.address || '-'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">电话</text>
+      <text class="info-value">{{station.phone || '-'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">营业时间</text>
+      <text class="info-value">{{station.businessHours || '-'}}</text>
+    </view>
+  </view>
+
+  <!-- 充电桩列表 -->
+  <view class="section-title">充电桩列表</view>
+  <view class="pile-list" wx:if="{{pileList.length > 0}}">
+    <view 
+      class="pile-card {{item.status === 0 ? 'available' : item.status === 1 ? 'charging' : 'offline'}}"
+      wx:for="{{pileList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onPileTap"
+    >
+      <view class="status-bar"></view>
+      <view class="card-content">
+        <view class="pile-header">
+          <text class="pile-name">{{item.name}}</text>
+          <text class="type-tag">{{item.type || '快充'}}</text>
+        </view>
+        <view class="pile-meta">
+          <text class="meta-item">功率 {{item.power || '-'}} kW</text>
+          <text class="meta-item">价格 {{item.price || '-'}} 元/度</text>
+        </view>
+        <view class="pile-footer">
+          <text class="status-tag {{item.status === 0 ? 'tag-available' : item.status === 1 ? 'tag-charging' : 'tag-offline'}}">
+            {{item.status === 0 ? '空闲' : item.status === 1 ? '充电中' : '离线'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && pileList.length === 0}}">
+    <text class="empty-text">暂无充电桩信息</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 充电桩信息卡片 -->
+  <view class="charger-card" wx:if="{{!loading}}">
+    <view class="charger-header">
+      <image class="charger-icon" src="/static/charger.png" mode="aspectFit" />
+      <view class="charger-title">
+        <text class="charger-name">{{chargerInfo.name || '未知充电桩'}}</text>
+        <text class="charger-no">编号: {{chargerInfo.code || chargerInfo.id || '-'}}</text>
+      </view>
+    </view>
+    <view class="charger-meta">
+      <view class="meta-item">
+        <text class="meta-label">类型</text>
+        <text class="meta-value">{{chargerInfo.type || '快充'}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">功率</text>
+        <text class="meta-value">{{chargerInfo.power || '-'}} kW</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">价格</text>
+        <text class="meta-value">{{chargerInfo.price || '-'}} 元/度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 充电状态面板 -->
+  <view class="charging-panel" wx:if="{{isCharging}}">
+    <view class="lightning-wrapper">
+      <image class="lightning-icon" src="/static/lightning.png" mode="aspectFit" />
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{formattedTime}}</text>
+        <text class="stat-label">充电时长</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{electricity}}</text>
+        <text class="stat-label">充电电量 (度)</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{amount}}</text>
+        <text class="stat-label">预计金额 (元)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-area">
+    <button 
+      class="action-btn {{isCharging ? 'btn-stop' : 'btn-start'}}" 
+      bindtap="{{isCharging ? 'stopCharging' : 'startCharging'}}"
+    >
+      {{isCharging ? '停止充电' : '开始充电'}}
+    </button>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

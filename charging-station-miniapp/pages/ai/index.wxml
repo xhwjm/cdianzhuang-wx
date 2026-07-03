@@ -1,0 +1,50 @@
+<view class="container">
+  <scroll-view
+    class="message-list"
+    scroll-y
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+  >
+    <view
+      class="message-wrapper {{item.role === 'user' ? 'user' : 'assistant'}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="{{item.id}}"
+    >
+      <view class="message-bubble">
+        <text class="message-text">{{item.content}}</text>
+      </view>
+    </view>
+    <view wx:if="{{loading}}" class="message-wrapper assistant">
+      <view class="message-bubble loading">
+        <text class="dot"></text>
+        <text class="dot"></text>
+        <text class="dot"></text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="quick-bar" wx:if="{{messages.length <= 1}}">
+    <view
+      class="quick-item"
+      wx:for="{{['如何查找附近充电桩？', '充电费用怎么计算？', '充值后余额未到账']}}"
+      wx:key="*this"
+      data-question="{{item}}"
+      bindtap="onQuickQuestion"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="input-bar">
+    <input
+      class="chat-input"
+      placeholder="请输入您的问题"
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <view class="send-btn {{hasInput ? 'active' : ''}}" bindtap="sendMessage">发送</view>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+page {
+  background-color: #f5f6fa;
+}
+
+.container {
+  min-height: 100vh;
+}
+
+.notice-list {
+  background: #fff;
+}
+
+.notice-item {
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.notice-title {
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.notice-date {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.load-more,
+.no-more {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  font-size: 30rpx;
+  color: #999;
+}
